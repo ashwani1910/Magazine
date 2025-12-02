@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> The Catalyst - Online Magazine</title>
+  <meta name="description" content="PulsePoint — a responsive online magazine with featured articles, topic sections and subscription options." />
+  <style>
+    :root{--accent:#1f7aec;--muted:#6b7280;--bg:#f7f8fb;--card:#ffffff}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;line-height:1.45;background:var(--bg);color:#111}
+    header{background:white;box-shadow:0 1px 6px rgba(16,24,40,.06);position:sticky;top:0;z-index:30}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{font-weight:700;color:var(--accent);font-size:20px}
+    nav{margin-left:auto}
+    .nav-list{display:flex;gap:18px;list-style:none;padding:0;margin:0;align-items:center}
+    .nav-list a{color:#111;text-decoration:none;font-weight:500}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .featured{background:linear-gradient(180deg, rgba(31,122,236,.06), transparent);padding:18px;border-radius:12px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+    .featured h1{margin:0;font-size:22px}
+    .meta{color:var(--muted);font-size:13px}
+    .carousel{position:relative;overflow:hidden;border-radius:10px;margin-top:12px}
+    .carousel-track{display:flex;transition:transform .45s ease}
+    .carousel-card{min-width:100%;padding:14px;background:var(--card)}
+    .thumb{width:100%;height:160px;object-fit:cover;border-radius:8px}
+    .side-card{background:var(--card);padding:14px;border-radius:12px}
+    .topics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+    .section-card{background:var(--card);padding:14px;border-radius:10px}
+    .article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+    .article{display:flex;gap:12px}
+    .article img{width:120px;height:80px;object-fit:cover;border-radius:8px}
+    .article h4{margin:0;font-size:15px}
+    .small{font-size:13px;color:var(--muted)}
+    footer{margin-top:36px;padding:28px 0;color:var(--muted)}
+    .subscribe{display:flex;gap:8px;margin-top:10px}
+    input[type=email]{padding:10px;border-radius:8px;border:1px solid #e6e7eb;flex:1}
+    button{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef6ff;color:var(--accent);font-weight:600;font-size:13px}
+    @media (max-width:980px){.hero{grid-template-columns:1fr} .article-grid{grid-template-columns:repeat(2,1fr)}.topics{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:620px){.article-grid{grid-template-columns:1fr}.nav-list{display:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;gap:16px">
+      <div class="brand">
+        <div class="logo">The Catalyst</div>
+        <div class="small">Daily reporting • Analysis • Culture</div>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#world">World</a></li>
+          <li><a href="#tech">Tech</a></li>
+          <li><a href="#lifestyle">Lifestyle</a></li>
+          <li><a href="#sports">Sports</a></li>
+          <li><a href="#subscribe">Subscribe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+
+    <!-- HERO / Featured -->
+    <section class="hero">
+      <div>
+        <div class="featured" aria-labelledby="featured-title">
+          <div>
+            <div class="pill">Featured</div>
+            <h1 id="featured-title">Inside the Green Tech Revolution</h1>
+            <p class="meta">By Priya K. • Nov 25, 2025 • 8 min read</p>
+            <p class="small">From city microgrids to next-gen batteries — how engineering and investment are reshaping energy. Includes interviews with founders and policy makers.</p>
+          </div>
+          <div class="carousel" aria-hidden="false">
+            <div class="carousel-track" id="carouselTrack">
+              <article class="carousel-card">
+                <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1200&q=60" alt="solar panels" class="thumb">
+                <h3 style="margin-top:10px">How rooftop solar is finally affordable</h3>
+                <p class="small">Adoption grows as costs drop and new financing models spread.</p>
+              </article>
+              <article class="carousel-card">
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=60" alt="battery" class="thumb">
+                <h3 style="margin-top:10px">Battery breakthroughs you should know</h3>
+                <p class="small">A look at the materials accelerating energy density improvements.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-card" aria-labelledby="top-stories">
+        <h3 id="top-stories">Top stories</h3>
+        <ul style="list-style:none;padding:0;margin:10px 0 0 0">
+          <li style="margin-bottom:12px"><strong>The Global Climate Summit: Key outcomes</strong><div class="small">Nov 24, 2025</div></li>
+          <li style="margin-bottom:12px"><strong>Startups to watch in 2026</strong><div class="small">Nov 23, 2025</div></li>
+          <li style="margin-bottom:12px"><strong>How cities are adapting to heavy rains</strong><div class="small">Nov 22, 2025</div></li>
+        </ul>
+        <div style="margin-top:14px">
+          <h4>Newsletter</h4>
+          <p class="small">Get the top stories in your inbox every weekday.</p>
+          <form id="newsletterForm" onsubmit="return subscribe(event)">
+            <div class="subscribe">
+              <input type="email" id="emailInput" placeholder="you@example.com" aria-label="Email address" required>
+              <button type="submit">Subscribe</button>
+            </div>
+            <div id="newsletterMsg" class="small" style="margin-top:8px"></div>
+          </form>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Topics -->
+    <section class="topics" aria-label="Topics">
+      <div class="section-card" id="world">
+        <h3>World</h3>
+        <div class="article-grid">
+          <article class="article"><img src="https://media.istockphoto.com/id/1271122894/photo/planet-earth-from-the-space-at-night.jpg?s=612x612&w=0&k=20&c=PU-_OdSqlMs47X3FKQQBEruZcI38QJ4XLPpYi9b7dJ4=" alt="world"><div><h4>New trade pact reshapes ties</h4><div class="small">By R. Singh • Nov 20</div></div></article>
+          <article class="article"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60" alt="diplomacy"><div><h4>Diplomacy in the digital age</h4><div class="small">Analysis</div></div></article>
+          <article class="article"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60" alt="aid"><div><h4>Humanitarian corridors and logistics</h4><div class="small">Report</div></div></article>
+        </div>
+      </div>
+
+      <div class="section-card" id="tech">
+        <h3>Tech</h3>
+        <div class="article-grid">
+          <article class="article"><img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=800&q=60" alt="ai"><div><h4>AI ethics frameworks in practice</h4><div class="small">By A. Roy</div></div></article>
+          <article class="article"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=60" alt="code"><div><h4>Open-source tooling that scales</h4><div class="small">Guide</div></div></article>
+          <article class="article"><img src="https://media.istockphoto.com/id/483979938/photo/artificial-man.jpg?s=612x612&w=0&k=20&c=gTNx_RMK37SHd3wJUc2oA9ZuVUKgastUd02NF1ygr94=" alt="robot"><div><h4>Robotics in agriculture</h4><div class="small">Feature</div></div></article>
+        </div>
+      </div>
+
+      <div class="section-card" id="lifestyle">
+        <h3>Lifestyle</h3>
+        <div class="article-grid">
+          <article class="article"><img src="https://media.istockphoto.com/id/1829241109/photo/enjoying-a-brunch-together.jpg?s=612x612&w=0&k=20&c=9awLLRMBLeiYsrXrkgzkoscVU_3RoVwl_HA-OT-srjQ=" alt="food"><div><h4>Comfort food recipes for winter</h4><div class="small">Lifestyle</div></div></article>
+          <article class="article"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=60" alt="travel"><div><h4>Hidden weekend getaways</h4><div class="small">Travel</div></div></article>
+          <article class="article"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60" alt="wellness"><div><h4>Mindfulness routines that stick</h4><div class="small">Health</div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:22px;padding:18px;background:linear-gradient(180deg,#fff,#f6fbff);border-radius:12px;display:flex;align-items:center;gap:18px" id="subscribe">
+      <div style="flex:1">
+        <h3>Go ad-free, get premium content</h3>
+        <p class="small">Monthly and annual plans include ad-free reading, exclusive long-reads and member-only events.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button onclick="openSubscription('monthly')">Monthly — ₹199</button>
+        <button onclick="openSubscription('annual')" style="background:#0b6ad8">Annual — ₹1499</button>
+      </div>
+    </section>
+
+    <footer class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px">
+        <div>
+          <div style="font-weight:700">The Catalyst</div>
+          <div class="small" style="max-width:360px">Independent reporting and thoughtful analysis on the stories that matter.</div>
+        </div>
+        <div>
+          <div class="small">Contact</div>
+          <div class="small">editor@The Catalyst.in</div>
+        </div>
+        <div>
+          <div class="small">Follow</div>
+          <div class="small">Twitter • Instagram • LinkedIn</div>
+        </div>
+      </div>
+      <div style="margin-top:18px;border-top:1px solid #eef1f6;padding-top:12px;font-size:13px;color:var(--muted)">© 2025  Media — All rights reserved</div>
+    </footer>
+
+  </main>
+
+  <div id="modal" role="dialog" aria-modal="true" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,.45);align-items:center;justify-content:center">
+    <div style="background:var(--card);padding:20px;border-radius:12px;max-width:420px;width:92%;margin:auto">
+      <h3 id="modalTitle">Subscribe</h3>
+      <p class="small">Choose your plan and enter email to continue.</p>
+      <form id="subForm" onsubmit="return purchase(event)">
+        <input type="email" id="subEmail" placeholder="you@example.com" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6e7eb;margin-top:8px">
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button type="submit">Confirm</button>
+          <button type="button" onclick="closeModal()" style="background:#eee;color:#111">Cancel</button>
+        </div>
+        <div id="subMsg" class="small" style="margin-top:10px"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+ l
+    (function(){
+      const track = document.getElementById('carouselTrack');
+      let idx = 0;
+      const count = track.children.length;
+      function show(i){ track.style.transform = `translateX(${-i*100}%)`; }
+      setInterval(()=>{ idx = (idx+1)%count; show(idx); },4000);
+    })();
+
+    function subscribe(e){
+      e.preventDefault();
+      const email = document.getElementById('emailInput').value;
+      const msg = document.getElementById('newsletterMsg');
+      if(!/.+@.+\..+/.test(email)){ msg.textContent='Enter a valid email.'; return false }
+      msg.textContent='Thanks — please check your inbox to confirm subscription.';
+      document.getElementById('emailInput').value='';
+      return false;
+    }
+
+    function openSubscription(plan){
+      document.getElementById('modalTitle').textContent = plan === 'annual' ? 'Annual plan — ₹1499' : 'Monthly plan — ₹199';
+      document.getElementById('modal').style.display='flex';
+      document.getElementById('subMsg').textContent='';
+      document.getElementById('subEmail').value='';
+    }
+    function closeModal(){ document.getElementById('modal').style.display='none' }
+
+    function purchase(e){
+      e.preventDefault();
+      const email = document.getElementById('subEmail').value;
+      const msg = document.getElementById('subMsg');
+      if(!/.+@.+\..+/.test(email)){ msg.textContent='Enter a valid email.'; return false }
+      // Simulate purchase — replace with real checkout in production
+      msg.textContent = 'Thanks — a confirmation email has been sent. (Demo)';
+      setTimeout(closeModal,1500);
+      return false;
+    }
+
+
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
